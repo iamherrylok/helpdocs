@@ -1,0 +1,76 @@
+---
+title: "指令1"
+mode: "wide"
+---
+
+V1 快照 · 2026-12-28 · [在 Wiki 中查看最新版本](https://rpa-docs.bazhuayu.com/flow-packages/package-8df64dc3f45c3a8/subflow-df8b7e6197d14c41a2f6885a3869a880)
+
+[返回指令库](/custom-commands/package-8df64dc3f45c3a8/overview)
+
+<iframe
+  title="指令1 V1 帮助文档"
+  sandbox=""
+  width="100%"
+  height="760"
+  style={{ border: "1px solid #8884", borderRadius: "12px" }}
+  srcDoc={`<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>指令1</title>
+<style>
+:root { color-scheme: light dark; font: 16px/1.8 system-ui, sans-serif; }
+body { margin: 0 auto; padding: 18px clamp(12px, 4vw, 36px); max-width: 82ch; overflow-wrap: anywhere; }
+h2 { font-size: 1.25rem; margin: 1.6em 0 .5em; }
+h2:first-child { margin-top: 0; }
+h3 { font-size: 1rem; margin-bottom: .5em; }
+p { margin: .6em 0; }
+aside, small { font-size: .9em; opacity: .8; }
+aside { padding-left: .8em; border-left: 3px solid #16a34a; }
+table { width: 100%; border-collapse: collapse; margin: 1.5em 0; font-size: .92em; }
+td, th { padding: .5em; text-align: left; vertical-align: top; border: 1px solid #8886; }
+th { background: #16a34a19; }
+@media (max-width: 480px) { table { font-size: .8em; } td, th { padding: .35em; } }
+</style>
+</head>
+<body>
+<h2>一、指令概述</h2>
+<p>该 RPA 自定义指令用于通过飞书接口，向指定飞书表格添加新工作表（sheet 页），支持设置添加位置（作为第一个或最后一个 sheet 页），实现表格结构的自动化扩展，满足批量创建工作表的场景需求。</p>
+<h2>二、调用参数配置示意</h2>
+<p>在 RPA 流程设计中，通过 “调用指令” 配置参数执行添加操作，配置界面如下：</p>
+<aside>[调用指令配置截图占位符，需手动替换为实际截图]</aside>
+<table>
+<thead><tr><th>参数名称</th><th>配置示例</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>指令</td><td>添加 sheet 页</td><td>选择需执行的自定义指令名称</td></tr>
+<tr><td>飞书访问凭证</td><td>飞书访问凭证（变量）</td><td>用于验证飞书接口访问权限的凭证，需具备表格编辑权限</td></tr>
+<tr><td>飞书表格 URL</td><td>飞书表格 URL（变量）</td><td>网页端飞书表格的 Web 链接，指定目标表格位置</td></tr>
+<tr><td>添加方式</td><td>作为最后一个 sheet 页</td><td>选择新 sheet 页添加位置，支持 “作为第一个 sheet 页”“作为最后一个 sheet 页”</td></tr>
+<tr><td>sheet 页名称</td><td>表格 2</td><td>自定义新添加工作表的名称，需符合飞书表格命名规则</td></tr>
+</tbody>
+</table>
+<h2>三、使用示例</h2>
+<h3>（一）参数配置</h3>
+<p>• 飞书访问凭证：{飞书访问凭证变量}（具备编辑权限的验证凭证）</p>
+<p>• 飞书表格 URL：{飞书表格 URL 变量}（目标表格 Web 地址）</p>
+<p>• 添加方式：作为最后一个 sheet 页（新 sheet 页添加到表格末尾）</p>
+<p>• sheet 页名称：表格 2（自定义新工作表名称）</p>
+<h3>（二）执行流程</h3>
+<p>调用指令后，RPA 工具通过飞书接口，利用访问凭证、表格 URL 定位目标表格，依据 “添加方式”（如作为最后一个 sheet 页）和 “sheet 页名称”（如表格 2），自动在目标表格中创建新工作表。</p>
+<h2>四、运行效果</h2>
+<p>执行成功后，飞书表格中会新增指定名称的工作表（如名称为 表格 2 的 sheet 页），添加位置与配置的 “添加方式” 一致（如作为最后一个 sheet 页时，出现在表格 sheet 页标签栏末尾），效果如下：</p>
+<aside>[添加后表格 sheet 页效果截图占位符，需手动替换为实际截图]</aside>
+<p>（注：图中 sheet 页标签栏已新增 “表格 2”，验证添加操作生效）</p>
+<h2>五、注意事项</h2>
+<p>1. 权限要求：飞书访问凭证需具备目标表格的编辑权限，否则无法创建新 sheet 页。</p>
+<p>2. 名称规范：sheet 页名称需符合飞书表格命名规则（避免特殊字符、长度限制等），且不与现有 sheet 页名称重复，否则添加失败。</p>
+<p>3. 异常排查：若未新增 sheet 页或报错，检查网络连接、凭证权限、参数配置（尤其是名称唯一性、添加方式）是否正确。</p>
+<h2>六、延伸应用</h2>
+<p>该指令可结合其他流程，拓展自动化场景：</p>
+<p>• 模板化表格初始化：搭配 “设置格式”“数据写入” 等指令，自动添加新 sheet 页并初始化格式、填充模板数据，快速生成标准化表格。</p>
+<p>• 动态多表创建：结合业务数据（如按部门、日期），循环调用该指令，批量创建对应名称的 sheet 页，实现表格结构与业务需求联动。</p>
+<small>（注：文档部分内容可能由 AI 生成）</small>
+</body>
+</html>`}
+/>

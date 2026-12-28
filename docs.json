@@ -24,6 +24,13 @@
               "custom-commands/mintlify-e2e-demo-20261125081200/create-lead",
               "custom-commands/mintlify-e2e-demo-20261125081200/update-lead"
             ]
+          },
+          {
+            "group": "新建指令库_20261228-121522",
+            "pages": [
+              "custom-commands/package-8df64dc3f45c3a8/overview",
+              "custom-commands/package-8df64dc3f45c3a8/subflow-df8b7e6197d14c41a2f6885a3869a880"
+            ]
           }
         ]
       }
